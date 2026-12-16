@@ -48,6 +48,9 @@ public final class CustomCookieFilter extends OncePerRequestFilter {
   @Value("${qlack.util.csrf.cookie-same-site:Strict}")
   private String cookieSameSite;
 
+  @Value("${qlack.util.csrf.cookie-path:/}")
+  private String cookiePath;
+
   private final TokenService tokenService;
   private final AppPropertiesUtilJwt appProperties;
 
@@ -124,7 +127,7 @@ public final class CustomCookieFilter extends OncePerRequestFilter {
   private void putNewTokenToCookie(HttpServletResponse response, Date tokenTime) {
     String generateToken = generateRandomToken();
     Cookie cookie = new Cookie(cookieName, generateToken);
-    cookie.setPath("/");
+    cookie.setPath(cookiePath);
     cookie.setSecure(cookieSecure);
     cookie.setHttpOnly(cookieHttpOnly);
     if (cookieSameSite != null && !cookieSameSite.isBlank()) {

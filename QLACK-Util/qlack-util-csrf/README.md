@@ -24,6 +24,7 @@ qlack.util.csrf:
   cookie-cache-clean-timer: 0 * * ? * * # the time of tge scheduler where we clean cache from non-valid cookies
   login-path: # the uri path of controller for login example: '/users/auth' 
   ignore-paths: # a comma separated list with paths that should be excluded from the filter, such as the logout-path, example: '/users/logout, public/home'. Also wildcards are allowed at the end of the path. Eg. /api/component/* or /api/component*
+  cookie-path: / # optional, default /. The Path attribute of the cookie. Restrict it to the URL prefix of the requests the filter checks, including the context path, e.g. '/api'. A path that does not cover every filtered request will make those requests fail with 403
   cookie-secure: true # optional, default true. Sends the cookie only over HTTPS. Set to false only for environments served over plain HTTP
   cookie-http-only: true # optional, default true. Hides the cookie from JavaScript (document.cookie). Set to false only if the frontend needs to read it
   cookie-same-site: Strict # optional, default Strict. The SameSite attribute of the cookie (Strict, Lax or None). Leave empty to omit the attribute. None requires cookie-secure: true
